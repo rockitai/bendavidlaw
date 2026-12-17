@@ -55,29 +55,7 @@
   if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
 })();
 
-/* ===== Accessibility toolbar (Mickidum, same as the original; Alt+A toggles) ===== */
-(function(){
-  var SRC='https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js',p=null;
-  function load(){
-    if(window.MicAccessTool)return Promise.resolve();
-    if(p)return p;
-    p=new Promise(function(res,rej){var s=document.createElement('script');s.src=SRC;s.async=true;s.onload=res;s.onerror=function(){p=null;rej();};document.head.appendChild(s);})
-     .then(init).catch(function(){});
-    return p;
-  }
-  function init(){
-    if(window.__accInit||typeof window.MicAccessTool!=='function')return;window.__accInit=true;
-    window.micAccessTool=new MicAccessTool({buttonPosition:'left',forceLang:'he-IL',
-      icon:{position:{bottom:{size:50,units:'px'},left:{size:20,units:'px'},type:'fixed'},backgroundColor:'transparent',color:'transparent',img:'accessible',circular:false},
-      menu:{dimensions:{width:{size:300,units:'px'},height:{size:'auto',units:'px'}}}});
-  }
-  document.addEventListener('keydown',function(e){
-    if(e.altKey&&(e.code==='KeyA'||(e.key&&e.key.toLowerCase()==='a'))){e.preventDefault();
-      load().then(function(){var b=document.getElementById('mic-access-tool-general-button');if(b)b.click();});}
-  },true);
-  var start=function(){load();};
-  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:4000});else setTimeout(start,4000);
-})();
+/* ===== Accessibility menu: /js/a11y-widget.js, loaded from each page (bottom-right; WhatsApp is bottom-left) ===== */
 
 /* ===== Mobile submenu toggles + navbar scroll state ===== */
 (function(){

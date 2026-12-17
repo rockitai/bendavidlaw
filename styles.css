@@ -292,3 +292,12 @@ input[type=checkbox]{width:auto}
 .nav-right-group,.nav-cta-container,.nav-brand{align-items:center}
 .nav-phone-link,.nav-phone-link *{line-height:1}
 .nav-menu>li>a{line-height:1.2}
+
+/* AA contrast: darker gold where gold is text or sits under white text */
+.index-services-section__overline{color:#8a6a3f}
+.index-benefits-section__row-marker{background:#8a6a3f}
+.rockit-credit{margin:0;padding:0 0 18px;text-align:center;font-size:.85rem;direction:ltr}.rockit-credit a{color:inherit;text-decoration:underline}
+.services-process-section__step-number{background:#8a6a3f}
+/* links inside running text: underline, not colour alone */
+main a[href^="tel:"]:not([class]),main a[href*="wa.me"]:not([class]),main p a:not([class]){text-decoration:underline}
+.idf-faq-answer a:not([class]),main li a:not([class]),main td a:not([class]){text-decoration:underline}
